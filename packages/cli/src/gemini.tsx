@@ -147,6 +147,14 @@ export async function startInteractiveUI(
   workspaceRoot: string = process.cwd(),
   initializationResult: InitializationResult,
 ) {
+  // Phase 1: Initialize i18next foundation (English only, no user-facing changes)
+  try {
+    await import('./i18n/index.js');
+    console.debug('[i18n] Phase 1: i18next foundation initialized');
+  } catch (error) {
+    console.debug('[i18n] Failed to initialize i18next foundation:', error);
+  }
+  
   const version = await getCliVersion();
   setWindowTitle(basename(workspaceRoot), settings);
 
