@@ -17,8 +17,8 @@
   },
   "settings": {
     "title": "Settings",
-    "applyTo": "Apply to:",
-    "instructions": "Use ↑↓ navigate, ←→ for options, space toggle, numbers edit, Tab switch",
-    "restartPrompt": "Press r to exit and apply changes now, restart required for some changes."
+    "applyTo": "Apply To",
+    "instructions": "(Use Enter to select, Tab to change focus)",
+    "restartPrompt": "To see changes, Gemini CLI must be restarted. Press r to exit and apply changes now."
   }
 }
