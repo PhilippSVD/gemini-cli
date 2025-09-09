@@ -6,9 +6,9 @@
 
 import i18n, { t } from 'i18next';
 import { initReactI18next } from 'react-i18next';
-import fs from 'fs/promises';
-import path from 'path';
-import { fileURLToPath } from 'url';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 // Get current directory in ES modules
 const __filename = fileURLToPath(import.meta.url);
