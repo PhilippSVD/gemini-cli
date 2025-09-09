@@ -8,12 +8,16 @@ import type React from 'react';
 import { Box, Text } from 'ink';
 import { Colors } from '../colors.js';
 import { type SlashCommand, CommandKind } from '../commands/types.js';
+import { useTranslation } from '../../i18n/useTranslation.js';
 
 interface Help {
   commands: readonly SlashCommand[];
 }
 
-export const Help: React.FC<Help> = ({ commands }) => (
+export const Help: React.FC<Help> = ({ commands }) => {
+  const { t } = useTranslation('help');
+  
+  return (
   <Box
     flexDirection="column"
     marginBottom={1}
@@ -23,11 +27,11 @@ export const Help: React.FC<Help> = ({ commands }) => (
   >
     {/* Basics */}
     <Text bold color={Colors.Foreground}>
-      Basics:
+      {t('sections.basics')}
     </Text>
     <Text color={Colors.Foreground}>
       <Text bold color={Colors.AccentPurple}>
-        Add context
+        {t('basics.addContext')}
       </Text>
       : Use{' '}
       <Text bold color={Colors.AccentPurple}>
@@ -41,7 +45,7 @@ export const Help: React.FC<Help> = ({ commands }) => (
     </Text>
     <Text color={Colors.Foreground}>
       <Text bold color={Colors.AccentPurple}>
-        Shell mode
+        {t('basics.shellMode')}
       </Text>
       : Execute shell commands via{' '}
       <Text bold color={Colors.AccentPurple}>
@@ -62,7 +66,7 @@ export const Help: React.FC<Help> = ({ commands }) => (
 
     {/* Commands */}
     <Text bold color={Colors.Foreground}>
-      Commands:
+      {t('sections.commands')}
     </Text>
     {commands
       .filter((command) => command.description && !command.hidden)
@@ -97,18 +101,17 @@ export const Help: React.FC<Help> = ({ commands }) => (
         {' '}
         !{' '}
       </Text>
-      - shell command
+      - {t('shellCommand')}
     </Text>
     <Text color={Colors.Foreground}>
-      <Text color={Colors.Gray}>[MCP]</Text> - Model Context Protocol command
-      (from external servers)
+      <Text color={Colors.Gray}>[MCP]</Text> - {t('mcpCommand')}
     </Text>
 
     <Box height={1} />
 
     {/* Shortcuts */}
     <Text bold color={Colors.Foreground}>
-      Keyboard Shortcuts:
+      {t('sections.shortcuts')}
     </Text>
     <Text color={Colors.Foreground}>
       <Text bold color={Colors.AccentPurple}>
@@ -180,4 +183,5 @@ export const Help: React.FC<Help> = ({ commands }) => (
       </Text>
     </Text>
   </Box>
-);
+  );
+};

@@ -5,15 +5,16 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { t, i18nReady } from './index.js';
+import { t } from './index.js';
 
 describe('Phase 1: i18n Foundation', () => {
-  it('should indicate i18n is ready', () => {
-    expect(i18nReady).toBe(true);
+  it('should provide t function from i18next', () => {
+    // Test that t function works with actual translations
+    expect(t('sections.basics', { ns: 'help' })).toBe('Basics:');
+    expect(t('buttons.ok', { ns: 'common' })).toBe('OK');
   });
 
-  it('should provide stub t function that returns fallback or key', () => {
-    expect(t('test.key', 'fallback')).toBe('fallback');
-    expect(t('test.key')).toBe('test.key');
+  it('should fallback to key when translation missing', () => {
+    expect(t('nonexistent.key')).toBe('nonexistent.key');
   });
 });
