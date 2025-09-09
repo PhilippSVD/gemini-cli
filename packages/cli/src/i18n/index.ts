@@ -6,7 +6,7 @@
 
 import i18n, { t } from 'i18next';
 import { initReactI18next } from 'react-i18next';
-import fs from 'fs';
+import fs from 'fs/promises';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
@@ -15,13 +15,13 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 // Dynamic resource loading
-function loadTranslationFile(
+async function loadTranslationFile(
   lang: string,
   namespace: string,
-): Record<string, unknown> {
+): Promise<Record<string, unknown>> {
   try {
     const filePath = path.join(__dirname, 'locales', lang, `${namespace}.json`);
-    const content = fs.readFileSync(filePath, 'utf8');
+    const content = await fs.readFile(filePath, 'utf8');
     return JSON.parse(content) as Record<string, unknown>;
   } catch (error) {
     console.warn(
@@ -40,23 +40,32 @@ const namespaces = [
   'dialogs',
 ];
 
-const resources = languages.reduce(
-  (acc, lang) => {
-    acc[lang] = namespaces.reduce(
-      (nsAcc, ns) => {
-        nsAcc[ns] = loadTranslationFile(lang, ns);
-        return nsAcc;
-      },
-      {} as Record<string, Record<string, unknown>>,
-    );
-    return acc;
-  },
-  {} as Record<string, Record<string, Record<string, unknown>>>,
-);
+// Async resource loading
+async function loadResources() {
+  const resources: Record<string, Record<string, Record<string, unknown>>> = {};
+  
+  for (const lang of languages) {
+    resources[lang] = {};
+    const loadPromises = namespaces.map(async (ns) => {
+      const translation = await loadTranslationFile(lang, ns);
+      return { namespace: ns, translation };
+    });
+    
+    const results = await Promise.all(loadPromises);
+    for (const { namespace, translation } of results) {
+      resources[lang][namespace] = translation;
+    }
+  }
+  
+  return resources;
+}
 
-// Initialize i18next
-// eslint-disable-next-line import/no-named-as-default-member
-i18n.use(initReactI18next).init({
+// Initialize i18next with async resource loading
+async function initializeI18n() {
+  const resources = await loadResources();
+  
+  // eslint-disable-next-line import/no-named-as-default-member
+  await i18n.use(initReactI18next).init({
   resources,
   lng: 'en',
   fallbackLng: 'en',
@@ -68,10 +77,12 @@ i18n.use(initReactI18next).init({
   ns: namespaces,
   defaultNS: 'common',
 
-  debug: !!process.env['DEBUG'],
-});
+    debug: !!process.env['DEBUG'],
+  });
+}
 
-console.debug('[i18n] Phase 1: i18next foundation initialized');
+// Initialize i18n immediately
+await initializeI18n();
 
 // Export t function for convenient usage
 export { t };

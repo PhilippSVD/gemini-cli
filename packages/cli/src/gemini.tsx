@@ -152,7 +152,8 @@ export async function startInteractiveUI(
     await import('./i18n/index.js');
     console.debug('[i18n] Phase 1: i18next foundation initialized');
   } catch (error) {
-    console.debug('[i18n] Failed to initialize i18next foundation:', error);
+    console.error('[i18n] Critical: Failed to initialize i18next foundation. Exiting.', error);
+    process.exit(1);
   }
   
   const version = await getCliVersion();
