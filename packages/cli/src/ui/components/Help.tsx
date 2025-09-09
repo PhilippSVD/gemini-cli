@@ -33,33 +33,33 @@ export const Help: React.FC<Help> = ({ commands }) => {
       <Text bold color={Colors.AccentPurple}>
         {t('basics.addContext')}
       </Text>
-      : Use{' '}
+      {t('basics.addContextPrefix')}{' '}
       <Text bold color={Colors.AccentPurple}>
         @
       </Text>{' '}
-      to specify files for context (e.g.,{' '}
+      {t('basics.addContextMiddle')}{' '}
       <Text bold color={Colors.AccentPurple}>
-        @src/myFile.ts
+        {t('basics.addContextExample')}
       </Text>
-      ) to target specific files or folders.
+      {t('basics.addContextSuffix')}
     </Text>
     <Text color={Colors.Foreground}>
       <Text bold color={Colors.AccentPurple}>
         {t('basics.shellMode')}
       </Text>
-      : Execute shell commands via{' '}
+      {t('basics.shellModePrefix')}{' '}
       <Text bold color={Colors.AccentPurple}>
         !
       </Text>{' '}
-      (e.g.,{' '}
+      {t('basics.shellModeMiddle1')}{' '}
       <Text bold color={Colors.AccentPurple}>
-        !npm run start
+        {t('basics.shellCommandExample')}
       </Text>
-      ) or use natural language (e.g.{' '}
+      {t('basics.shellModeMiddle2')}{' '}
       <Text bold color={Colors.AccentPurple}>
-        start server
+        {t('basics.naturalLanguageExample')}
       </Text>
-      ).
+      {t('basics.shellModeSuffix')}
     </Text>
 
     <Box height={1} />
@@ -117,69 +117,69 @@ export const Help: React.FC<Help> = ({ commands }) => {
       <Text bold color={Colors.AccentPurple}>
         Alt+Left/Right
       </Text>{' '}
-      - Jump through words in the input
+      - {t('shortcuts.altLeftRight')}
     </Text>
     <Text color={Colors.Foreground}>
       <Text bold color={Colors.AccentPurple}>
         Ctrl+C
       </Text>{' '}
-      - Quit application
+      - {t('shortcuts.ctrlC')}
     </Text>
     <Text color={Colors.Foreground}>
       <Text bold color={Colors.AccentPurple}>
         {process.platform === 'win32' ? 'Ctrl+Enter' : 'Ctrl+J'}
       </Text>{' '}
       {process.platform === 'linux'
-        ? '- New line (Alt+Enter works for certain linux distros)'
-        : '- New line'}
+        ? `- ${t('shortcuts.ctrlJLinux')}`
+        : `- ${t('shortcuts.ctrlJ')}`}
     </Text>
     <Text color={Colors.Foreground}>
       <Text bold color={Colors.AccentPurple}>
         Ctrl+L
       </Text>{' '}
-      - Clear the screen
+      - {t('shortcuts.ctrlL')}
     </Text>
     <Text color={Colors.Foreground}>
       <Text bold color={Colors.AccentPurple}>
         {process.platform === 'darwin' ? 'Ctrl+X / Meta+Enter' : 'Ctrl+X'}
       </Text>{' '}
-      - Open input in external editor
+      - {t('shortcuts.ctrlX')}
     </Text>
     <Text color={Colors.Foreground}>
       <Text bold color={Colors.AccentPurple}>
         Ctrl+Y
       </Text>{' '}
-      - Toggle YOLO mode
+      - {t('shortcuts.ctrlY')}
     </Text>
     <Text color={Colors.Foreground}>
       <Text bold color={Colors.AccentPurple}>
         Enter
       </Text>{' '}
-      - Send message
+      - {t('shortcuts.enter')}
     </Text>
     <Text color={Colors.Foreground}>
       <Text bold color={Colors.AccentPurple}>
         Esc
       </Text>{' '}
-      - Cancel operation / Clear input (double press)
+      - {t('shortcuts.esc')}
     </Text>
     <Text color={Colors.Foreground}>
       <Text bold color={Colors.AccentPurple}>
         Shift+Tab
       </Text>{' '}
-      - Toggle auto-accepting edits
+      - {t('shortcuts.shiftTab')}
     </Text>
     <Text color={Colors.Foreground}>
       <Text bold color={Colors.AccentPurple}>
         Up/Down
       </Text>{' '}
-      - Cycle through your prompt history
+      - {t('shortcuts.upDown')}
     </Text>
     <Box height={1} />
     <Text color={Colors.Foreground}>
-      For a full list of shortcuts, see{' '}
+      {t('fullShortcutsDocsPrefix')}{' '}
       <Text bold color={Colors.AccentPurple}>
-        docs/keyboard-shortcuts.md
+        {t('shortcutsDocsPath')}
       </Text>
     </Text>
   </Box>

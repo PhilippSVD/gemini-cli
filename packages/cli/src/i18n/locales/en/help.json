@@ -6,24 +6,33 @@
   },
   "basics": {
     "addContext": "Add context",
-    "addContextDesc": "Use @ to specify files for context (e.g., @src/myFile.ts) to target specific files or folders.",
-    "shellMode": "Shell mode", 
-    "shellModeDesc": "Execute shell commands via ! (e.g., !npm run start) or use natural language (e.g. start server)."
+    "addContextPrefix": ": Use",
+    "addContextMiddle": "to specify files for context (e.g.,",
+    "addContextSuffix": ") to target specific files or folders.",
+    "addContextExample": "@src/myFile.ts",
+    "shellMode": "Shell mode",
+    "shellModePrefix": ": Execute shell commands via", 
+    "shellModeMiddle1": "(e.g.,",
+    "shellModeMiddle2": ") or use natural language (e.g.",
+    "shellModeSuffix": ").",
+    "shellCommandExample": "!npm run start",
+    "naturalLanguageExample": "start server"
   },
   "shortcuts": {
-    "altLeftRight": "Alt+Left/Right - Jump through words in the input",
-    "ctrlC": "Ctrl+C - Quit application",
-    "ctrlJ": "{{key}} - New line",
-    "ctrlJLinux": "{{key}} - New line (Alt+Enter works for certain linux distros)",
-    "ctrlL": "Ctrl+L - Clear the screen",
-    "ctrlX": "{{key}} - Open input in external editor",
-    "ctrlY": "Ctrl+Y - Toggle YOLO mode",
-    "enter": "Enter - Send message",
-    "esc": "Esc - Cancel operation / Clear input (double press)",
-    "shiftTab": "Shift+Tab - Toggle auto-accepting edits",
-    "upDown": "Up/Down - Cycle through your prompt history"
+    "altLeftRight": "Jump through words in the input",
+    "ctrlC": "Quit application",
+    "ctrlJ": "New line",
+    "ctrlJLinux": "New line (Alt+Enter works for certain linux distros)",
+    "ctrlL": "Clear the screen",
+    "ctrlX": "Open input in external editor",
+    "ctrlY": "Toggle YOLO mode",
+    "enter": "Send message",
+    "esc": "Cancel operation / Clear input (double press)",
+    "shiftTab": "Toggle auto-accepting edits",
+    "upDown": "Cycle through your prompt history"
   },
   "shellCommand": "shell command",
-  "mcpCommand": "[MCP] - Model Context Protocol command (from external servers)",
-  "fullShortcutsDocs": "For a full list of shortcuts, see docs/keyboard-shortcuts.md"
+  "mcpCommand": "Model Context Protocol command (from external servers)",
+  "fullShortcutsDocsPrefix": "For a full list of shortcuts, see",
+  "shortcutsDocsPath": "docs/keyboard-shortcuts.md"
 }
