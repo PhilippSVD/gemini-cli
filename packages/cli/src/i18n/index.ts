@@ -32,50 +32,46 @@ async function loadTranslationFile(
   }
 }
 
-// Phase 1: Only English locale, core namespaces  
+// Phase 1: Only English locale, core namespaces
 const languages = ['en'];
-const namespaces = [
-  'common',
-  'help', 
-  'dialogs',
-];
+const namespaces = ['common', 'help', 'dialogs'];
 
 // Async resource loading
 async function loadResources() {
   const resources: Record<string, Record<string, Record<string, unknown>>> = {};
-  
+
   for (const lang of languages) {
     resources[lang] = {};
     const loadPromises = namespaces.map(async (ns) => {
       const translation = await loadTranslationFile(lang, ns);
       return { namespace: ns, translation };
     });
-    
+
     const results = await Promise.all(loadPromises);
     for (const { namespace, translation } of results) {
       resources[lang][namespace] = translation;
     }
   }
-  
+
   return resources;
 }
 
 // Initialize i18next with async resource loading
 async function initializeI18n() {
   const resources = await loadResources();
-  
+
   // eslint-disable-next-line import/no-named-as-default-member
   await i18n.use(initReactI18next).init({
-  resources,
-  lng: 'en',
-  fallbackLng: 'en',
+    resources,
+    lng: 'en',
+    fallbackLng: 'en',
 
-  interpolation: {
-    escapeValue: false, // React already escapes values
-  },
+    interpolation: {
+      escapeValue: false, // React already escapes values
+    },
 
-  ns: namespaces,
-  defaultNS: 'common',
+    ns: namespaces,
+    defaultNS: 'common',
 
     debug: !!process.env['DEBUG'],
   });

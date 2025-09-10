@@ -28,7 +28,9 @@ describe('Phase 1: i18n Foundation', () => {
     it('should have all section headers', () => {
       expect(t('sections.basics', { ns: 'help' })).toBe('Basics:');
       expect(t('sections.commands', { ns: 'help' })).toBe('Commands:');
-      expect(t('sections.shortcuts', { ns: 'help' })).toBe('Keyboard Shortcuts:');
+      expect(t('sections.shortcuts', { ns: 'help' })).toBe(
+        'Keyboard Shortcuts:',
+      );
     });
 
     it('should have basic functionality descriptions', () => {
@@ -37,7 +39,9 @@ describe('Phase 1: i18n Foundation', () => {
     });
 
     it('should have all keyboard shortcuts', () => {
-      expect(t('shortcuts.altLeftRight', { ns: 'help' })).toBe('Jump through words in the input');
+      expect(t('shortcuts.altLeftRight', { ns: 'help' })).toBe(
+        'Jump through words in the input',
+      );
       expect(t('shortcuts.ctrlC', { ns: 'help' })).toBe('Quit application');
       expect(t('shortcuts.enter', { ns: 'help' })).toBe('Send message');
     });
@@ -46,12 +50,18 @@ describe('Phase 1: i18n Foundation', () => {
   describe('Dialog translations', () => {
     it('should have auth dialog strings', () => {
       expect(t('auth.title', { ns: 'dialogs' })).toBe('Get started');
-      expect(t('auth.description', { ns: 'dialogs' })).toBe('How would you like to authenticate for this project?');
+      expect(t('auth.description', { ns: 'dialogs' })).toBe(
+        'How would you like to authenticate for this project?',
+      );
     });
 
     it('should have auth options', () => {
-      expect(t('auth.options.google', { ns: 'dialogs' })).toBe('Login with Google');
-      expect(t('auth.options.geminiKey', { ns: 'dialogs' })).toBe('Use Gemini API Key');
+      expect(t('auth.options.google', { ns: 'dialogs' })).toBe(
+        'Login with Google',
+      );
+      expect(t('auth.options.geminiKey', { ns: 'dialogs' })).toBe(
+        'Use Gemini API Key',
+      );
     });
 
     it('should have settings dialog strings', () => {
@@ -66,7 +76,7 @@ describe('Phase 1: i18n Foundation', () => {
         { key: 'sections.basics', ns: 'help' },
         { key: 'auth.title', ns: 'dialogs' },
         { key: 'settings.title', ns: 'dialogs' },
-        { key: 'buttons.ok', ns: 'common' }
+        { key: 'buttons.ok', ns: 'common' },
       ];
 
       coreKeys.forEach(({ key, ns }) => {

@@ -7,7 +7,7 @@
     "termsUrl": "https://github.com/google-gemini/gemini-cli/blob/main/docs/tos-privacy.md",
     "options": {
       "google": "Login with Google",
-      "cloudShell": "Use Cloud Shell user credentials", 
+      "cloudShell": "Use Cloud Shell user credentials",
       "geminiKey": "Use Gemini API Key",
       "vertexAI": "Vertex AI"
     },

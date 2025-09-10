@@ -11,7 +11,7 @@
     "addContextSuffix": ") to target specific files or folders.",
     "addContextExample": "@src/myFile.ts",
     "shellMode": "Shell mode",
-    "shellModePrefix": ": Execute shell commands via", 
+    "shellModePrefix": ": Execute shell commands via",
     "shellModeMiddle1": "(e.g.,",
     "shellModeMiddle2": ") or use natural language (e.g.",
     "shellModeSuffix": ").",

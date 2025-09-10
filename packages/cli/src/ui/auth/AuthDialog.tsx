@@ -177,9 +177,7 @@ Logging in with Google... Please restart Gemini CLI to continue.
         <Text>{t('auth.terms')}</Text>
       </Box>
       <Box marginTop={1}>
-        <Text color={Colors.AccentBlue}>
-          {t('auth.termsUrl')}
-        </Text>
+        <Text color={Colors.AccentBlue}>{t('auth.termsUrl')}</Text>
       </Box>
     </Box>
   );

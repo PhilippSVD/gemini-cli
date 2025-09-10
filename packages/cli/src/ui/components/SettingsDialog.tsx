@@ -787,7 +787,8 @@ export function SettingsDialog({
 
         <Box marginTop={1} flexDirection="column">
           <Text bold={focusSection === 'scope'} wrap="truncate">
-            {focusSection === 'scope' ? '> ' : '  '}{t('settings.applyTo')}
+            {focusSection === 'scope' ? '> ' : '  '}
+            {t('settings.applyTo')}
           </Text>
           <RadioButtonSelect
             items={scopeItems}
@@ -800,13 +801,9 @@ export function SettingsDialog({
         </Box>
 
         <Box height={1} />
-        <Text color={Colors.Gray}>
-          {t('settings.instructions')}
-        </Text>
+        <Text color={Colors.Gray}>{t('settings.instructions')}</Text>
         {showRestartPrompt && (
-          <Text color={Colors.AccentYellow}>
-            {t('settings.restartPrompt')}
-          </Text>
+          <Text color={Colors.AccentYellow}>{t('settings.restartPrompt')}</Text>
         )}
       </Box>
     </Box>

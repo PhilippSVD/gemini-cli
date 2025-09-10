@@ -7,11 +7,13 @@ Gemini CLI supports internationalization (i18n) to provide a localized experienc
 ## Architecture
 
 ### Framework
+
 - **i18next**: Core i18n framework for translation management
 - **react-i18next**: React integration for components
 - **Dynamic loading**: Translation files are loaded on-demand
 
 ### File Structure
+
 ```
 packages/cli/src/i18n/
 ├── index.ts                 # i18n configuration and initialization
@@ -56,7 +58,7 @@ import { useTranslation } from 'react-i18next';
 
 function SaveDialog() {
   const { t } = useTranslation('common');
-  
+
   return (
     <Box>
       <Text>{t('message.success')}</Text>
@@ -73,8 +75,8 @@ function SaveDialog() {
 import { t } from '../i18n/index.js';
 
 function processCommand() {
-  const errorMessage = t('common:message.error', { 
-    details: 'Invalid command syntax' 
+  const errorMessage = t('common:message.error', {
+    details: 'Invalid command syntax',
   });
   console.error(errorMessage);
 }
@@ -91,6 +93,7 @@ function processCommand() {
 ### Key Naming Conventions
 
 Use hierarchical, semantic keys:
+
 ```json
 {
   "dialog": {
@@ -111,6 +114,7 @@ Use hierarchical, semantic keys:
 ### String Interpolation
 
 For dynamic content, use interpolation:
+
 ```json
 {
   "welcome": "Welcome back, {{username}}!",
@@ -156,6 +160,7 @@ npm test src/i18n/index.test.ts -- --grep "translation keys"
 5. **Namespace Loading**: Ensures all namespaces load properly
 
 #### Example Coverage Output:
+
 ```
 ✓ All translation keys have English translations
 ✓ No missing translations detected
@@ -183,31 +188,35 @@ const EXPECTED_KEYS = {
     'help.description',
     'clear.description',
     // Add command-related keys here
-  ]
+  ],
 };
 ```
 
 ## Best Practices
 
 ### 1. String Extraction Guidelines
+
 - Extract user-facing strings immediately when writing components
 - Don't extract debug messages or internal logs
 - Use descriptive, hierarchical keys: `dialog.auth.title` not `authTitle`
 - Group related strings in appropriate namespaces
 
 ### 2. Translation-Friendly Strings
+
 - Write complete sentences instead of concatenating fragments
 - Avoid hardcoded formatting - use interpolation instead
 - Consider different languages may need different sentence structures
 - Provide context in key names when the same word could have different meanings
 
 ### 3. Code Organization
+
 - Import translations at the component level, not globally
 - Use the correct namespace for your content type
 - Handle missing translations gracefully with fallbacks
 - Test your components with longer translated text
 
 ### 4. Performance Considerations
+
 - Namespaces are loaded on-demand - organize by usage patterns
 - Avoid loading all translations upfront
 - Use translation keys that are likely to be stable over time
@@ -215,6 +224,7 @@ const EXPECTED_KEYS = {
 ## Implementation Status
 
 ### Phase 1: Foundation (Current)
+
 - ✅ i18next infrastructure setup
 - ✅ Translation file structure
 - ✅ Help component localization
@@ -224,6 +234,7 @@ const EXPECTED_KEYS = {
 - ✅ Zero behavioral changes (English-only)
 
 ### Phase 2: Multi-language Support (Future)
+
 - [ ] Language selection UI (using EnumSelector component)
 - [ ] Chinese (Simplified), Spanish, French translations
 - [ ] Language auto-detection
@@ -235,15 +246,19 @@ const EXPECTED_KEYS = {
 ### Common Issues
 
 1. **Missing Translation Warning**
+
    ```
    i18next: key "button.new" returned an object instead of string.
    ```
+
    Solution: Check that the key path is correct and points to a string value.
 
 2. **Namespace Not Found**
+
    ```
    i18next: namespace "commands" was not yet loaded
    ```
+
    Solution: Ensure the namespace is properly imported and initialized.
 
 3. **Interpolation Not Working**
