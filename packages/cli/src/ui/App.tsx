@@ -6,6 +6,7 @@
 
 import { Box } from 'ink';
 import { StreamingContext } from './contexts/StreamingContext.js';
+
 import { Notifications } from './components/Notifications.js';
 import { MainContent } from './components/MainContent.js';
 import { DialogManager } from './components/DialogManager.js';
