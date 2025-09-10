@@ -117,6 +117,7 @@ async function relaunchWithAdditionalArgs(additionalArgs: string[]) {
 }
 
 import { runZedIntegration } from './zed-integration/zedIntegration.js';
+import './i18n/index.js';
 
 export function setupUnhandledRejectionHandler() {
   let unhandledRejectionOccurred = false;
@@ -147,17 +148,7 @@ export async function startInteractiveUI(
   workspaceRoot: string = process.cwd(),
   initializationResult: InitializationResult,
 ) {
-  // Phase 1: Initialize i18next foundation (English only, no user-facing changes)
-  try {
-    await import('./i18n/index.js');
-    console.debug('[i18n] Phase 1: i18next foundation initialized');
-  } catch (error) {
-    console.error(
-      '[i18n] Critical: Failed to initialize i18next foundation. Exiting.',
-      error,
-    );
-    process.exit(1);
-  }
+  // i18next foundation initialized at module level
 
   const version = await getCliVersion();
   setWindowTitle(basename(workspaceRoot), settings);
