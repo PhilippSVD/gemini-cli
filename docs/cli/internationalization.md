@@ -31,8 +31,6 @@ packages/cli/src/i18n/
 
 ### Translation Approach Standards
 
-### Translation Approach Standards
-
 #### Use `t()` function for simple text:
 1. **Pure text**: No embedded styles or components
 2. **Single semantic unit**: Complete concept that doesn't need splitting
