@@ -32,11 +32,13 @@ packages/cli/src/i18n/
 ### Translation Approach Standards
 
 #### Use `t()` function for simple text:
+
 1. **Pure text**: No embedded styles or components
 2. **Single semantic unit**: Complete concept that doesn't need splitting
 3. **Simple interpolation**: Only variable replacement, no styling needs
 
 Examples:
+
 ```tsx
 // Section titles
 <Text bold>{t('sections.basics')}</Text>
@@ -71,6 +73,7 @@ import { renderStyledText } from '../utils/styledText.js';
 ```
 
 **Benefits**:
+
 - ✅ **Complete semantic context** for translators
 - ✅ **No fragmented translation keys** (avoiding `t('exclamation')`)
 - ✅ **Ink-compatible** styling
@@ -79,12 +82,14 @@ import { renderStyledText } from '../utils/styledText.js';
 #### Translation Guidelines:
 
 **✅ DO translate**:
+
 - Complete semantic units with context
 - User-facing messages and instructions
 - Help text and descriptions
 - Error messages and warnings
 
 **❌ DON'T translate**:
+
 - Pure styling symbols (`!`, `@`, `(`, `)`)
 - Technical punctuation without meaning
 - Universal syntax elements
@@ -101,6 +106,7 @@ import { renderStyledText } from '../utils/styledText.js';
 #### Example Migration
 
 **Before** (Fragmented approach):
+
 ```json
 {
   "addContext": "Add context",
@@ -115,13 +121,15 @@ import { renderStyledText } from '../utils/styledText.js';
 ```
 
 **After** (Semantic approach):
+
 ```json
 {
   "addContext": "Add context: Use {symbol} to specify files for context (e.g., {example}) to target specific files or folders."
 }
 ```
 
-**Result**: 
+**Result**:
+
 - 🔻 Reduced from 8 fragmented keys to 1 semantic key
 - ✅ Complete context for translators
 - ✅ Maintains all styling capabilities
@@ -150,6 +158,7 @@ Choose the appropriate namespace and add your strings:
 #### 2. Use in React Components
 
 **For simple text strings:**
+
 ```typescript
 // packages/cli/src/ui/components/Help.tsx
 import { useTranslation } from '../../i18n/useTranslation.js';
@@ -190,8 +199,8 @@ export const Help: React.FC<HelpProps> = ({ commands }) => {
     <Box>
       {/* ❌ Avoid fragmented translations like this */}
       {/* <Text bold>{t('basics.addContext')}</Text>
-          {t('basics.colon')} 
-          <Text bold>@</Text> 
+          {t('basics.colon')}
+          <Text bold>@</Text>
           {t('basics.toSpecify')} */}
 
       {/* ✅ Use Semantic Interpolation Pattern */}
@@ -205,6 +214,7 @@ export const Help: React.FC<HelpProps> = ({ commands }) => {
 ```
 
 **Translation file structure:**
+
 ```json
 {
   "basics": {
@@ -214,6 +224,7 @@ export const Help: React.FC<HelpProps> = ({ commands }) => {
 ```
 
 **Why use Semantic Interpolation Pattern?**
+
 - **Complete semantic context**: Translators see full sentences with context
 - **Ink-compatible**: Works perfectly in terminal environment
 - **Type-safe**: Full TypeScript support with proper error handling
@@ -377,7 +388,6 @@ const EXPECTED_KEYS = {
 - Namespaces are loaded on-demand - organize by usage patterns
 - Avoid loading all translations upfront
 - Use translation keys that are likely to be stable over time
-
 
 ## Troubleshooting
 
