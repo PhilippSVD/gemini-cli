@@ -63,8 +63,25 @@ describe('Help Component', () => {
 
   describe('Snapshots', () => {
     it('renders complete Help component correctly', () => {
-      const { lastFrame } = render(<Help commands={mockCommands} />);
-      expect(lastFrame()).toMatchSnapshot();
+      // Mock process.platform to ensure consistent snapshots across different CI environments
+      const originalPlatform = process.platform;
+      Object.defineProperty(process, 'platform', {
+        value: 'linux',
+        writable: true,
+        configurable: true,
+      });
+      
+      try {
+        const { lastFrame } = render(<Help commands={mockCommands} />);
+        expect(lastFrame()).toMatchSnapshot();
+      } finally {
+        // Restore original platform
+        Object.defineProperty(process, 'platform', {
+          value: originalPlatform,
+          writable: true,
+          configurable: true,
+        });
+      }
     });
 
     it('contains key help elements', () => {
