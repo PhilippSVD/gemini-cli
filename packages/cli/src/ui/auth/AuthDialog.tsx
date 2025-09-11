@@ -7,7 +7,7 @@
 import type React from 'react';
 import { useCallback } from 'react';
 import { Box, Text } from 'ink';
-import { Colors } from '../colors.js';
+import { theme } from '../semantic-colors.js';
 import { RadioButtonSelect } from '../components/shared/RadioButtonSelect.js';
 import type { LoadedSettings } from '../../config/settings.js';
 import { SettingScope } from '../../config/settings.js';
@@ -149,14 +149,14 @@ Logging in with Google... Please restart Gemini CLI to continue.
   return (
     <Box
       borderStyle="round"
-      borderColor={Colors.Gray}
+      borderColor={theme.border.default}
       flexDirection="column"
       padding={1}
       width="100%"
     >
       <Text bold>{t('auth.title')}</Text>
       <Box marginTop={1}>
-        <Text>{t('auth.description')}</Text>
+        <Text color={theme.text.primary}>{t('auth.description')}</Text>
       </Box>
       <Box marginTop={1}>
         <RadioButtonSelect
@@ -167,17 +167,17 @@ Logging in with Google... Please restart Gemini CLI to continue.
       </Box>
       {authError && (
         <Box marginTop={1}>
-          <Text color={Colors.AccentRed}>{authError}</Text>
+          <Text color={theme.status.error}>{authError}</Text>
         </Box>
       )}
       <Box marginTop={1}>
-        <Text color={Colors.Gray}>{t('auth.instructions')}</Text>
+        <Text color={theme.text.secondary}>{t('auth.instructions')}</Text>
       </Box>
       <Box marginTop={1}>
-        <Text>{t('auth.terms')}</Text>
+        <Text color={theme.text.primary}>{t('auth.terms')}</Text>
       </Box>
       <Box marginTop={1}>
-        <Text color={Colors.AccentBlue}>{t('auth.termsUrl')}</Text>
+        <Text color={theme.text.link}>{t('auth.termsUrl')}</Text>
       </Box>
     </Box>
   );
