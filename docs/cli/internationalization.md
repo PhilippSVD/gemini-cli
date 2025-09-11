@@ -106,38 +106,71 @@ Choose the appropriate namespace and add your strings:
 
 **For simple text strings:**
 ```typescript
-import { useTranslation } from 'react-i18next';
+// packages/cli/src/ui/components/Help.tsx
+import { useTranslation } from '../../i18n/useTranslation.js';
 
-function SaveDialog() {
-  const { t } = useTranslation('common');
+export const Help: React.FC<Help> = ({ commands }) => {
+  const { t } = useTranslation('help');
 
   return (
     <Box>
-      <Text>{t('message.success')}</Text>
-      <Button>{t('button.save')}</Button>
-      <Button>{t('button.cancel')}</Button>
+      {/* Simple section titles - use t() function */}
+      <Text bold color={Colors.Foreground}>
+        {t('sections.basics')}      {/* "Basics:" */}
+      </Text>
+      <Text bold color={Colors.Foreground}>
+        {t('sections.commands')}    {/* "Commands:" */}
+      </Text>
+      <Text bold color={Colors.Foreground}>
+        {t('sections.shortcuts')}   {/* "Keyboard Shortcuts:" */}
+      </Text>
     </Box>
   );
-}
+};
 ```
 
 **For rich text with styling:**
+
+Help.tsx contains text with interspersed styling changes (such as highlighted `@` symbols and example filenames), so it's not recommended to use `t()` function with multiple fragmented translation keys. Instead, use the `Trans` component to maintain semantic integrity, as shown below:
+
 ```typescript
+// packages/cli/src/ui/components/Help.tsx
 import { Trans } from 'react-i18next';
 
-function HelpSection() {
+export const Help: React.FC<Help> = ({ commands }) => {
   return (
-    <Trans 
-      i18nKey="help.addContext"
-      components={{
-        highlight: <Text bold color={Colors.AccentPurple} />,
-        symbol: <Text bold color={Colors.AccentPurple} />
-      }}
-      values={{ example: '@src/file.ts' }}
-    />
+    <Box>
+      {/* ❌ Avoid fragmented translations like this */}
+      {/* <Text bold>{t('basics.addContext')}</Text>
+          {t('basics.addContextPrefix')} 
+          <Text bold>@</Text> 
+          {t('basics.addContextMiddle')} */}
+
+      {/* ✅ Use Trans component to maintain semantic integrity */}
+      <Text color={Colors.Foreground}>
+        <Trans 
+          i18nKey="basics.addContextFull"
+          components={{
+            highlight: <Text bold color={Colors.AccentPurple} />,
+            example: <Text bold color={Colors.AccentPurple} />
+          }}
+          values={{
+            exampleFile: "@src/myFile.ts"
+          }}
+        />
+        {/* Renders: "Add context: Use @ to specify files for context (e.g., @src/myFile.ts)" */}
+        {/* Highlighted parts: "Add context", "@", "@src/myFile.ts" */}
+      </Text>
+    </Box>
   );
-}
+};
 ```
+
+**Why use Trans instead of t()?**
+- **Avoid semantic fragmentation**: Translators can see complete sentence context
+- **Separate styling from content**: Style logic in components, translation content in JSON
+- **Multi-language friendly**: Different languages can rearrange component positions
+- **Fewer translation keys**: Consolidate from 5-6 fragmented keys into 1 complete key
 
 #### 3. Use in Non-React Code
 
@@ -291,25 +324,6 @@ const EXPECTED_KEYS = {
 - Avoid loading all translations upfront
 - Use translation keys that are likely to be stable over time
 
-## Implementation Status
-
-### Phase 1: Foundation (Current)
-
-- ✅ i18next infrastructure setup
-- ✅ Translation file structure
-- ✅ Help component localization
-- ✅ Auth dialog localization
-- ✅ Settings dialog basic strings
-- ✅ Comprehensive test coverage
-- ✅ Zero behavioral changes (English-only)
-
-### Phase 2: Multi-language Support (Future)
-
-- [ ] Language selection UI (using EnumSelector component)
-- [ ] Chinese (Simplified), Spanish, French translations
-- [ ] Language auto-detection
-- [ ] Complete string extraction from remaining components
-- [ ] Locale-specific formatting (dates, numbers)
 
 ## Troubleshooting
 
