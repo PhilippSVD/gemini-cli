@@ -70,7 +70,7 @@ describe('Help Component', () => {
     it('contains key help elements', () => {
       const { lastFrame } = render(<Help commands={mockCommands} />);
       const output = lastFrame();
-      
+
       // Verify key sections are present (currently showing as translation keys)
       expect(output).toContain('sections.basics');
       expect(output).toContain('sections.commands');
@@ -82,7 +82,7 @@ describe('Help Component', () => {
     it('renders platform-specific shortcuts correctly', () => {
       const { lastFrame } = render(<Help commands={mockCommands} />);
       const output = lastFrame();
-      
+
       // Should contain platform-appropriate key combinations
       if (process.platform === 'win32') {
         expect(output).toContain('Ctrl+Enter');

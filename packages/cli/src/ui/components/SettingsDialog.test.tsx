@@ -992,9 +992,7 @@ describe('SettingsDialog', () => {
       expect(lastFrame()).toContain('● Vim Mode'); // Active setting
       expect(lastFrame()).toContain('settings.applyTo'); // Scope section
       expect(lastFrame()).toContain('1. User Settings'); // Scope options
-      expect(lastFrame()).toContain(
-        'settings.instructions',
-      ); // Help text
+      expect(lastFrame()).toContain('settings.instructions'); // Help text
 
       // This test validates the complete UI structure is available for user workflow
       // Individual interactions are tested in focused unit tests

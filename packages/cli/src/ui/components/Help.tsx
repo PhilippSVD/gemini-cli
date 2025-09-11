@@ -31,29 +31,33 @@ export const Help: React.FC<Help> = ({ commands }) => {
         {t('sections.basics')}
       </Text>
       <Text color={theme.text.primary}>
-        <Trans 
+        <Trans
           i18nKey="basics.addContextFull"
           components={{
             highlight: <Text bold color={theme.text.accent} />,
-            example: <Text bold color={theme.text.accent} />
+            example: <Text bold color={theme.text.accent} />,
           }}
           values={{
-            exampleFile: "@src/myFile.ts"
+            exampleFile: '@src/myFile.ts',
           }}
         />
       </Text>
       <Text color={theme.text.primary}>
-        <Trans 
+        <Trans
           i18nKey="basics.shellModeFull"
           components={{
             highlight: <Text bold color={theme.text.accent} />,
-            exclamation: <Text bold color={theme.text.accent}>!</Text>,
+            exclamation: (
+              <Text bold color={theme.text.accent}>
+                !
+              </Text>
+            ),
             command: <Text bold color={theme.text.accent} />,
-            natural: <Text bold color={theme.text.accent} />
+            natural: <Text bold color={theme.text.accent} />,
           }}
           values={{
-            commandExample: "!npm run start",
-            naturalExample: "start server"
+            commandExample: '!npm run start',
+            naturalExample: 'start server',
           }}
         />
       </Text>
@@ -173,13 +177,13 @@ export const Help: React.FC<Help> = ({ commands }) => {
       </Text>
       <Box height={1} />
       <Text color={theme.text.primary}>
-        <Trans 
+        <Trans
           i18nKey="shortcutsDocs"
           components={{
-            docsPath: <Text bold color={theme.text.accent} />
+            docsPath: <Text bold color={theme.text.accent} />,
           }}
           values={{
-            path: "docs/keyboard-shortcuts.md"
+            path: 'docs/keyboard-shortcuts.md',
           }}
         />
       </Text>

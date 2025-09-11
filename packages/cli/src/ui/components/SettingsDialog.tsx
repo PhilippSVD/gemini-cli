@@ -665,7 +665,6 @@ export function SettingsDialog({
       height="100%"
     >
       <Box flexDirection="column" flexGrow={1}>
-<<<<<<< HEAD
         <Text bold color={theme.text.link}>
           {t('settings.title')}
         </Text>
@@ -808,7 +807,9 @@ export function SettingsDialog({
         <Box height={1} />
         <Text color={theme.text.secondary}>{t('settings.instructions')}</Text>
         {showRestartPrompt && (
-          <Text color={theme.status.warning}>{t('settings.restartPrompt')}</Text>
+          <Text color={theme.status.warning}>
+            {t('settings.restartPrompt')}
+          </Text>
         )}
       </Box>
     </Box>
