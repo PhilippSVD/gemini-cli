@@ -992,7 +992,9 @@ describe('SettingsDialog', () => {
       expect(lastFrame()).toContain('● Vim Mode'); // Active setting
       expect(lastFrame()).toContain('Apply To'); // Scope section
       expect(lastFrame()).toContain('1. User Settings'); // Scope options
-      expect(lastFrame()).toContain('(Use Enter to select, Tab to change focus)'); // Help text
+      expect(lastFrame()).toContain(
+        '(Use Enter to select, Tab to change focus)',
+      ); // Help text
 
       // This test validates the complete UI structure is available for user workflow
       // Individual interactions are tested in focused unit tests
