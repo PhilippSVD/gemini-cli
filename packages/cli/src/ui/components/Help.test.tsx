@@ -61,52 +61,88 @@ describe('Help Component', () => {
     expect(output).not.toContain('hidden-child');
   });
 
-  describe('Snapshots', () => {
-    it('renders complete Help component correctly', () => {
-      // Mock process.platform to ensure consistent snapshots across different CI environments
-      const originalPlatform = process.platform;
-      Object.defineProperty(process, 'platform', {
-        value: 'linux',
-        writable: true,
-        configurable: true,
-      });
-      
-      try {
-        const { lastFrame } = render(<Help commands={mockCommands} />);
-        expect(lastFrame()).toMatchSnapshot();
-      } finally {
-        // Restore original platform
+  describe('Platform-specific behavior', () => {
+    it('renders correct shortcuts for each platform', () => {
+      const platforms = [
+        { platform: 'linux', expectCtrlJ: true, expectMetaEnter: false },
+        { platform: 'darwin', expectCtrlJ: true, expectMetaEnter: true },
+        { platform: 'win32', expectCtrlJ: false, expectMetaEnter: false },
+      ];
+
+      platforms.forEach(({ platform, expectCtrlJ, expectMetaEnter }) => {
+        const originalPlatform = process.platform;
         Object.defineProperty(process, 'platform', {
-          value: originalPlatform,
+          value: platform,
           writable: true,
           configurable: true,
         });
-      }
+
+        try {
+          const { lastFrame } = render(<Help commands={mockCommands} />);
+          const output = lastFrame();
+
+          if (expectCtrlJ) {
+            expect(output).toContain('Ctrl+J');
+          } else {
+            expect(output).toContain('Ctrl+Enter');
+          }
+
+          if (expectMetaEnter) {
+            expect(output).toContain('Meta+Enter');
+          } else {
+            expect(output).not.toContain('Meta+Enter');
+          }
+        } finally {
+          Object.defineProperty(process, 'platform', {
+            value: originalPlatform,
+            writable: true,
+            configurable: true,
+          });
+        }
+      });
     });
 
-    it('contains key help elements', () => {
+    it('contains key help sections and content', () => {
       const { lastFrame } = render(<Help commands={mockCommands} />);
       const output = lastFrame();
 
-      // Verify key sections are present (should show actual translated text)
+      // Verify key sections are present
       expect(output).toContain('Basics:');
       expect(output).toContain('Commands:');
       expect(output).toContain('Keyboard Shortcuts:');
+      
       // Verify basic help content is present
       expect(output).toContain('Add context');
       expect(output).toContain('Shell mode');
+      expect(output).toContain('@');
+      expect(output).toContain('!');
+      
+      // Verify keyboard shortcuts section
+      expect(output).toContain('Alt+Left/Right');
+      expect(output).toContain('Ctrl+C');
+      expect(output).toContain('Ctrl+L');
+      expect(output).toContain('Enter');
+      expect(output).toContain('Esc');
     });
 
-    it('renders platform-specific shortcuts correctly', () => {
+    it('renders all visible commands correctly', () => {
       const { lastFrame } = render(<Help commands={mockCommands} />);
       const output = lastFrame();
 
-      // Should contain platform-appropriate key combinations
-      if (process.platform === 'win32') {
-        expect(output).toContain('Ctrl+Enter');
-      } else {
-        expect(output).toContain('Ctrl+J');
-      }
+      // Should show visible commands
+      expect(output).toContain('/test');
+      expect(output).toContain('A test command');
+      expect(output).toContain('/parent');
+      expect(output).toContain('A parent command');
+      
+      // Should show visible subcommands
+      expect(output).toContain('visible-child');
+      expect(output).toContain('A visible child command');
+      
+      // Should show shell command info
+      expect(output).toContain('shell command');
+      expect(output).toContain('[MCP]');
+      expect(output).toContain('Model Context Protocol');
     });
   });
 });
