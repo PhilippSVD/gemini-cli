@@ -71,12 +71,13 @@ describe('Help Component', () => {
       const { lastFrame } = render(<Help commands={mockCommands} />);
       const output = lastFrame();
 
-      // Verify key sections are present (currently showing as translation keys)
-      expect(output).toContain('sections.basics');
-      expect(output).toContain('sections.commands');
-      expect(output).toContain('sections.shortcuts');
-      // Note: Trans components may not render in test environment, so content might be empty
-      // This is expected behavior for this refactoring
+      // Verify key sections are present (should show actual translated text)
+      expect(output).toContain('Basics:');
+      expect(output).toContain('Commands:');
+      expect(output).toContain('Keyboard Shortcuts:');
+      // Verify basic help content is present
+      expect(output).toContain('Add context');
+      expect(output).toContain('Shell mode');
     });
 
     it('renders platform-specific shortcuts correctly', () => {

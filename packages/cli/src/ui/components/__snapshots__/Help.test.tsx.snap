@@ -3,27 +3,32 @@
 exports[`Help Component > Snapshots > renders complete Help component correctly 1`] = `
 "╭──────────────────────────────────────────────────────────────────────────────────────────────────╮
 │                                                                                                  │
-│ sections.basics                                                                                  │
+│ Basics:                                                                                          │
+│ Add context: Use @ to specify files for context (e.g., @src/myFile.ts) to target specific files  │
+│ or folders.                                                                                      │
+│ Shell mode: Execute shell commands via ! (e.g., !npm run start) or use natural language (e.g.    │
+│ start server).                                                                                   │
 │                                                                                                  │
-│ sections.commands                                                                                │
+│ Commands:                                                                                        │
 │  /test - A test command                                                                          │
 │  /parent - A parent command                                                                      │
 │    visible-child - A visible child command                                                       │
-│  ! - shellCommand                                                                                │
-│ [MCP] - mcpCommand                                                                               │
+│  ! - shell command                                                                               │
+│ [MCP] - Model Context Protocol command (from external servers)                                   │
 │                                                                                                  │
-│ sections.shortcuts                                                                               │
-│ Alt+Left/Right - shortcuts.altLeftRight                                                          │
-│ Ctrl+C - shortcuts.ctrlC                                                                         │
-│ Ctrl+J - shortcuts.ctrlJLinux                                                                    │
-│ Ctrl+L - shortcuts.ctrlL                                                                         │
-│ Ctrl+X - shortcuts.ctrlX                                                                         │
-│ Ctrl+Y - shortcuts.ctrlY                                                                         │
-│ Enter - shortcuts.enter                                                                          │
-│ Esc - shortcuts.esc                                                                              │
-│ Shift+Tab - shortcuts.shiftTab                                                                   │
-│ Up/Down - shortcuts.upDown                                                                       │
+│ Keyboard Shortcuts:                                                                              │
+│ Alt+Left/Right - Jump through words in the input                                                 │
+│ Ctrl+C - Quit application                                                                        │
+│ Ctrl+J - New line (Alt+Enter works for certain linux distros)                                    │
+│ Ctrl+L - Clear the screen                                                                        │
+│ Ctrl+X - Open input in external editor                                                           │
+│ Ctrl+Y - Toggle YOLO mode                                                                        │
+│ Enter - Send message                                                                             │
+│ Esc - Cancel operation / Clear input (double press)                                              │
+│ Shift+Tab - Toggle auto-accepting edits                                                          │
+│ Up/Down - Cycle through your prompt history                                                      │
 │                                                                                                  │
+│ For a full list of shortcuts, see docs/keyboard-shortcuts.md                                     │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 "

@@ -18,13 +18,12 @@ Gemini CLI supports internationalization (i18n) to provide a localized experienc
 packages/cli/src/i18n/
 ├── index.ts                 # i18n configuration and initialization
 ├── index.test.ts           # i18n tests and coverage validation
+├── useTranslation.ts       # React hook wrapper
 └── locales/
     ├── en/
     │   ├── common.json     # Common UI elements (buttons, labels)
-    │   ├── commands.json   # Command descriptions and help text
-    │   ├── auth.json       # Authentication dialogs
-    │   ├── help.json       # Help system content
-    │   └── settings.json   # Settings dialogs
+    │   ├── dialogs.json    # Authentication and settings dialogs
+    │   └── help.json       # Help system content
     └── [future languages]/
 ```
 
@@ -32,7 +31,9 @@ packages/cli/src/i18n/
 
 ### Translation Approach Standards
 
-#### Use `t()` function when:
+### Translation Approach Standards
+
+#### Use `t()` function for simple text:
 1. **Pure text**: No embedded styles or components
 2. **Single semantic unit**: Complete concept that doesn't need splitting
 3. **Simple interpolation**: Only variable replacement, no styling needs
@@ -49,37 +50,83 @@ Examples:
 <Text>{t('userCount', { count: users.length })}</Text>
 ```
 
-#### Use `Trans` component when:
-1. **Rich text**: Contains styling, colors, fonts, or formatting
-2. **Component nesting**: Includes buttons, links, icons, or other components
-3. **Complex structure**: Multiple styled elements combined
-4. **Avoiding fragmentation**: Currently using multiple small translation keys
+#### Use Semantic Interpolation Pattern for complex styled text:
 
-Examples:
+**Problem**: How to translate text with embedded styling without creating fragmented translation keys?
+
+**Solution**: Complete semantic translations with styled placeholders.
+
 ```tsx
-// Rich text with styling
-<Trans 
-  i18nKey="basics.addContext"
-  components={{
-    highlight: <Text bold color={Colors.AccentPurple} />
-  }}
-/>
+import { renderStyledText } from '../utils/styledText.js';
 
-// Multiple styled components
-<Trans 
-  i18nKey="shortcuts.combination"
-  components={{
-    key: <Text bold color={Colors.AccentPurple} />,
-    desc: <Text color={Colors.Gray} />
-  }}
-  values={{ keyName: 'Ctrl+C' }}
-/>
+// Translation file: Complete semantic unit with placeholders
+{
+  "shellMode": "Shell mode: Execute shell commands via {symbol} (e.g., {example}) or use natural language (e.g. {natural})."
+}
+
+// Component: Styled interpolation
+{renderStyledText(t('shellMode'), {
+  symbol: <Text bold color={theme.text.accent}>!</Text>,
+  example: <Text bold color={theme.text.accent}>!npm run start</Text>,
+  natural: <Text bold color={theme.text.accent}>start server</Text>
+}, theme.text.primary)}
 ```
 
-#### Avoid translating:
-- Pure styling content (symbols like `!`, `@`, punctuation)
-- Single-character elements with no semantic meaning
-- Technical syntax that's universal across languages
+**Benefits**:
+- ✅ **Complete semantic context** for translators
+- ✅ **No fragmented translation keys** (avoiding `t('exclamation')`)
+- ✅ **Ink-compatible** styling
+- ✅ **Type-safe** implementation
+
+#### Translation Guidelines:
+
+**✅ DO translate**:
+- Complete semantic units with context
+- User-facing messages and instructions
+- Help text and descriptions
+- Error messages and warnings
+
+**❌ DON'T translate**:
+- Pure styling symbols (`!`, `@`, `(`, `)`)
+- Technical punctuation without meaning
+- Universal syntax elements
+- Single characters without semantic context
+
+### Semantic Interpolation Pattern
+
+#### Implementation
+
+1. **Create the utility function** (already provided in `src/ui/utils/styledText.tsx`)
+2. **Structure translations** with complete semantic meaning
+3. **Use placeholders** for styled elements only
+
+#### Example Migration
+
+**Before** (Fragmented approach):
+```json
+{
+  "addContext": "Add context",
+  "colon": ":",
+  "use": "Use",
+  "symbol": "@",
+  "toSpecify": "to specify files",
+  "example": "(e.g.,",
+  "exampleFile": "@src/myFile.ts",
+  "closeParen": ")"
+}
+```
+
+**After** (Semantic approach):
+```json
+{
+  "addContext": "Add context: Use {symbol} to specify files for context (e.g., {example}) to target specific files or folders."
+}
+```
+
+**Result**: 
+- 🔻 Reduced from 8 fragmented keys to 1 semantic key
+- ✅ Complete context for translators
+- ✅ Maintains all styling capabilities
 
 ### Adding New Translatable Strings
 
@@ -131,46 +178,48 @@ export const Help: React.FC<Help> = ({ commands }) => {
 
 **For rich text with styling:**
 
-Help.tsx contains text with interspersed styling changes (such as highlighted `@` symbols and example filenames), so it's not recommended to use `t()` function with multiple fragmented translation keys. Instead, use the `Trans` component to maintain semantic integrity, as shown below:
+For complex text with embedded styling (such as highlighted symbols and examples), use the Semantic Interpolation Pattern with the `renderStyledText` utility function:
 
 ```typescript
 // packages/cli/src/ui/components/Help.tsx
-import { Trans } from 'react-i18next';
+import { renderStyledText } from '../utils/styledText.js';
+import { useTranslation } from '../../i18n/useTranslation.js';
 
-export const Help: React.FC<Help> = ({ commands }) => {
+export const Help: React.FC<HelpProps> = ({ commands }) => {
+  const { t } = useTranslation('help');
+
   return (
     <Box>
       {/* ❌ Avoid fragmented translations like this */}
       {/* <Text bold>{t('basics.addContext')}</Text>
-          {t('basics.addContextPrefix')} 
+          {t('basics.colon')} 
           <Text bold>@</Text> 
-          {t('basics.addContextMiddle')} */}
+          {t('basics.toSpecify')} */}
 
-      {/* ✅ Use Trans component to maintain semantic integrity */}
-      <Text color={Colors.Foreground}>
-        <Trans 
-          i18nKey="basics.addContextFull"
-          components={{
-            highlight: <Text bold color={Colors.AccentPurple} />,
-            example: <Text bold color={Colors.AccentPurple} />
-          }}
-          values={{
-            exampleFile: "@src/myFile.ts"
-          }}
-        />
-        {/* Renders: "Add context: Use @ to specify files for context (e.g., @src/myFile.ts)" */}
-        {/* Highlighted parts: "Add context", "@", "@src/myFile.ts" */}
-      </Text>
+      {/* ✅ Use Semantic Interpolation Pattern */}
+      {renderStyledText(t('basics.addContext'), {
+        symbol: <Text bold color={theme.text.accent}>@</Text>,
+        example: <Text bold color={theme.text.accent}>@src/myFile.ts</Text>
+      }, theme.text.primary)}
     </Box>
   );
 };
 ```
 
-**Why use Trans instead of t()?**
-- **Avoid semantic fragmentation**: Translators can see complete sentence context
-- **Separate styling from content**: Style logic in components, translation content in JSON
-- **Multi-language friendly**: Different languages can rearrange component positions
-- **Fewer translation keys**: Consolidate from 5-6 fragmented keys into 1 complete key
+**Translation file structure:**
+```json
+{
+  "basics": {
+    "addContext": "Add context: Use {symbol} to specify files for context (e.g., {example}) to target specific files or folders."
+  }
+}
+```
+
+**Why use Semantic Interpolation Pattern?**
+- **Complete semantic context**: Translators see full sentences with context
+- **Ink-compatible**: Works perfectly in terminal environment
+- **Type-safe**: Full TypeScript support with proper error handling
+- **Maintainable**: Clear separation between content and styling
 
 #### 3. Use in Non-React Code
 
@@ -188,10 +237,8 @@ function processCommand() {
 ### Namespace Guidelines
 
 - **`common`**: Buttons, labels, generic UI elements, common messages
-- **`commands`**: Command descriptions, usage text, help strings
-- **`auth`**: Authentication flow text, login dialogs, credential prompts
-- **`help`**: Help system content, documentation text
-- **`settings`**: Settings dialog text, configuration options
+- **`dialogs`**: Authentication and settings dialog text, prompts, instructions
+- **`help`**: Help system content, documentation text, keyboard shortcuts
 
 ### Key Naming Conventions
 
@@ -287,10 +334,19 @@ const EXPECTED_KEYS = {
     'message.error',
     // Add your new keys here
   ],
-  commands: [
-    'help.description',
-    'clear.description',
-    // Add command-related keys here
+  dialogs: [
+    'auth.title',
+    'auth.description',
+    'settings.title',
+    'settings.applyTo',
+    // Add dialog-related keys here
+  ],
+  help: [
+    'sections.basics',
+    'sections.commands',
+    'basics.addContext',
+    'basics.shellMode',
+    // Add help-related keys here
   ],
 };
 ```
@@ -361,9 +417,9 @@ const EXPECTED_KEYS = {
 
 ## Related Documentation
 
-- [Commands](./commands.md) - Command-specific string extraction
-- [Configuration](./configuration.md) - Language settings configuration
-- [Themes](./themes.md) - UI theme considerations for different languages
+- [Semantic Interpolation Pattern](../../../packages/cli/src/ui/utils/styledText.tsx) - Implementation details
+- [Translation Tests](../../../packages/cli/src/i18n/index.test.ts) - Test coverage examples
+- [Help Component Example](../../../packages/cli/src/ui/components/Help.tsx) - Reference implementation
 
 ## External Resources
 

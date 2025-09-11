@@ -108,7 +108,7 @@ describe('AuthDialog', () => {
     renderWithProviders(<AuthDialog {...props} />);
     const items = mockedRadioButtonSelect.mock.calls[0][0].items;
     expect(items).toContainEqual({
-      label: 'auth.options.cloudShell',
+      label: 'Use Cloud Shell user credentials',
       value: AuthType.CLOUD_SHELL,
     });
   });
@@ -240,7 +240,7 @@ describe('AuthDialog', () => {
       const keypressHandler = mockedUseKeypress.mock.calls[0][0];
       keypressHandler({ name: 'escape' });
       expect(props.onAuthError).toHaveBeenCalledWith(
-        'auth.errors.authRequired',
+        'You must select an auth method to proceed. Press Ctrl+C twice to exit.',
       );
     });
 

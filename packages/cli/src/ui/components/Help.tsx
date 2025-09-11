@@ -6,10 +6,10 @@
 
 import type React from 'react';
 import { Box, Text } from 'ink';
-import { Trans } from 'react-i18next';
 import { theme } from '../semantic-colors.js';
 import { type SlashCommand, CommandKind } from '../commands/types.js';
 import { useTranslation } from '../../i18n/useTranslation.js';
+import { renderStyledText } from '../utils/styledText.js';
 
 interface Help {
   commands: readonly SlashCommand[];
@@ -30,37 +30,43 @@ export const Help: React.FC<Help> = ({ commands }) => {
       <Text bold color={theme.text.primary}>
         {t('sections.basics')}
       </Text>
-      <Text color={theme.text.primary}>
-        <Trans
-          i18nKey="basics.addContextFull"
-          components={{
-            highlight: <Text bold color={theme.text.accent} />,
-            example: <Text bold color={theme.text.accent} />,
-          }}
-          values={{
-            exampleFile: '@src/myFile.ts',
-          }}
-        />
-      </Text>
-      <Text color={theme.text.primary}>
-        <Trans
-          i18nKey="basics.shellModeFull"
-          components={{
-            highlight: <Text bold color={theme.text.accent} />,
-            exclamation: (
-              <Text bold color={theme.text.accent}>
-                !
-              </Text>
-            ),
-            command: <Text bold color={theme.text.accent} />,
-            natural: <Text bold color={theme.text.accent} />,
-          }}
-          values={{
-            commandExample: '!npm run start',
-            naturalExample: 'start server',
-          }}
-        />
-      </Text>
+      {renderStyledText(
+        t('basics.addContext'),
+        {
+          symbol: (
+            <Text bold color={theme.text.accent}>
+              @
+            </Text>
+          ),
+          example: (
+            <Text bold color={theme.text.accent}>
+              @src/myFile.ts
+            </Text>
+          ),
+        },
+        theme.text.primary,
+      )}
+      {renderStyledText(
+        t('basics.shellMode'),
+        {
+          symbol: (
+            <Text bold color={theme.text.accent}>
+              !
+            </Text>
+          ),
+          example: (
+            <Text bold color={theme.text.accent}>
+              !npm run start
+            </Text>
+          ),
+          natural: (
+            <Text bold color={theme.text.accent}>
+              start server
+            </Text>
+          ),
+        },
+        theme.text.primary,
+      )}
 
       <Box height={1} />
 
@@ -176,17 +182,17 @@ export const Help: React.FC<Help> = ({ commands }) => {
         - {t('shortcuts.upDown')}
       </Text>
       <Box height={1} />
-      <Text color={theme.text.primary}>
-        <Trans
-          i18nKey="shortcutsDocs"
-          components={{
-            docsPath: <Text bold color={theme.text.accent} />,
-          }}
-          values={{
-            path: 'docs/keyboard-shortcuts.md',
-          }}
-        />
-      </Text>
+      {renderStyledText(
+        t('shortcutsDocs'),
+        {
+          docsPath: (
+            <Text bold color={theme.text.accent}>
+              docs/keyboard-shortcuts.md
+            </Text>
+          ),
+        },
+        theme.text.primary,
+      )}
     </Box>
   );
 };
