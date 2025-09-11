@@ -30,6 +30,57 @@ packages/cli/src/i18n/
 
 ## Developer Guide
 
+### Translation Approach Standards
+
+#### Use `t()` function when:
+1. **Pure text**: No embedded styles or components
+2. **Single semantic unit**: Complete concept that doesn't need splitting
+3. **Simple interpolation**: Only variable replacement, no styling needs
+
+Examples:
+```tsx
+// Section titles
+<Text bold>{t('sections.basics')}</Text>
+
+// Simple error messages
+<Text color="red">{t('errors.fileNotFound')}</Text>
+
+// Variable interpolation
+<Text>{t('userCount', { count: users.length })}</Text>
+```
+
+#### Use `Trans` component when:
+1. **Rich text**: Contains styling, colors, fonts, or formatting
+2. **Component nesting**: Includes buttons, links, icons, or other components
+3. **Complex structure**: Multiple styled elements combined
+4. **Avoiding fragmentation**: Currently using multiple small translation keys
+
+Examples:
+```tsx
+// Rich text with styling
+<Trans 
+  i18nKey="basics.addContext"
+  components={{
+    highlight: <Text bold color={Colors.AccentPurple} />
+  }}
+/>
+
+// Multiple styled components
+<Trans 
+  i18nKey="shortcuts.combination"
+  components={{
+    key: <Text bold color={Colors.AccentPurple} />,
+    desc: <Text color={Colors.Gray} />
+  }}
+  values={{ keyName: 'Ctrl+C' }}
+/>
+```
+
+#### Avoid translating:
+- Pure styling content (symbols like `!`, `@`, punctuation)
+- Single-character elements with no semantic meaning
+- Technical syntax that's universal across languages
+
 ### Adding New Translatable Strings
 
 #### 1. Add Translation Keys to JSON Files
@@ -53,6 +104,7 @@ Choose the appropriate namespace and add your strings:
 
 #### 2. Use in React Components
 
+**For simple text strings:**
 ```typescript
 import { useTranslation } from 'react-i18next';
 
@@ -65,6 +117,24 @@ function SaveDialog() {
       <Button>{t('button.save')}</Button>
       <Button>{t('button.cancel')}</Button>
     </Box>
+  );
+}
+```
+
+**For rich text with styling:**
+```typescript
+import { Trans } from 'react-i18next';
+
+function HelpSection() {
+  return (
+    <Trans 
+      i18nKey="help.addContext"
+      components={{
+        highlight: <Text bold color={Colors.AccentPurple} />,
+        symbol: <Text bold color={Colors.AccentPurple} />
+      }}
+      values={{ example: '@src/file.ts' }}
+    />
   );
 }
 ```

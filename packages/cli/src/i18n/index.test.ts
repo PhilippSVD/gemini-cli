@@ -34,8 +34,9 @@ describe('Phase 1: i18n Foundation', () => {
     });
 
     it('should have basic functionality descriptions', () => {
-      expect(t('basics.addContext', { ns: 'help' })).toBe('Add context');
-      expect(t('basics.shellMode', { ns: 'help' })).toBe('Shell mode');
+      expect(t('basics.addContextFull', { ns: 'help' })).toContain('Add context');
+      expect(t('basics.shellModeFull', { ns: 'help' })).toContain('Shell mode');
+      expect(t('shortcutsDocs', { ns: 'help' })).toContain('For a full list of shortcuts');
     });
 
     it('should have all keyboard shortcuts', () => {

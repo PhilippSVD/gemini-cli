@@ -5,18 +5,8 @@
     "shortcuts": "Keyboard Shortcuts:"
   },
   "basics": {
-    "addContext": "Add context",
-    "addContextPrefix": ": Use",
-    "addContextMiddle": "to specify files for context (e.g.,",
-    "addContextSuffix": ") to target specific files or folders.",
-    "addContextExample": "@src/myFile.ts",
-    "shellMode": "Shell mode",
-    "shellModePrefix": ": Execute shell commands via",
-    "shellModeMiddle1": "(e.g.,",
-    "shellModeMiddle2": ") or use natural language (e.g.",
-    "shellModeSuffix": ").",
-    "shellCommandExample": "!npm run start",
-    "naturalLanguageExample": "start server"
+    "addContextFull": "<highlight>Add context</highlight>: Use <highlight>@</highlight> to specify files for context (e.g., <example>{{exampleFile}}</example>) to target specific files or folders.",
+    "shellModeFull": "<highlight>Shell mode</highlight>: Execute shell commands via <exclamation></exclamation> (e.g., <command>{{commandExample}}</command>) or use natural language (e.g. <natural>{{naturalExample}}</natural>)."
   },
   "shortcuts": {
     "altLeftRight": "Jump through words in the input",
@@ -33,6 +23,5 @@
   },
   "shellCommand": "shell command",
   "mcpCommand": "Model Context Protocol command (from external servers)",
-  "fullShortcutsDocsPrefix": "For a full list of shortcuts, see",
-  "shortcutsDocsPath": "docs/keyboard-shortcuts.md"
+  "shortcutsDocs": "For a full list of shortcuts, see <docsPath>{{path}}</docsPath>"
 }

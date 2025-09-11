@@ -6,6 +6,7 @@
 
 import type React from 'react';
 import { Box, Text } from 'ink';
+import { Trans } from 'react-i18next';
 import { Colors } from '../colors.js';
 import { type SlashCommand, CommandKind } from '../commands/types.js';
 import { useTranslation } from '../../i18n/useTranslation.js';
@@ -30,36 +31,31 @@ export const Help: React.FC<Help> = ({ commands }) => {
         {t('sections.basics')}
       </Text>
       <Text color={Colors.Foreground}>
-        <Text bold color={Colors.AccentPurple}>
-          {t('basics.addContext')}
-        </Text>
-        {t('basics.addContextPrefix')}{' '}
-        <Text bold color={Colors.AccentPurple}>
-          @
-        </Text>{' '}
-        {t('basics.addContextMiddle')}{' '}
-        <Text bold color={Colors.AccentPurple}>
-          {t('basics.addContextExample')}
-        </Text>
-        {t('basics.addContextSuffix')}
+        <Trans 
+          i18nKey="basics.addContextFull"
+          components={{
+            highlight: <Text bold color={Colors.AccentPurple} />,
+            example: <Text bold color={Colors.AccentPurple} />
+          }}
+          values={{
+            exampleFile: "@src/myFile.ts"
+          }}
+        />
       </Text>
       <Text color={Colors.Foreground}>
-        <Text bold color={Colors.AccentPurple}>
-          {t('basics.shellMode')}
-        </Text>
-        {t('basics.shellModePrefix')}{' '}
-        <Text bold color={Colors.AccentPurple}>
-          !
-        </Text>{' '}
-        {t('basics.shellModeMiddle1')}{' '}
-        <Text bold color={Colors.AccentPurple}>
-          {t('basics.shellCommandExample')}
-        </Text>
-        {t('basics.shellModeMiddle2')}{' '}
-        <Text bold color={Colors.AccentPurple}>
-          {t('basics.naturalLanguageExample')}
-        </Text>
-        {t('basics.shellModeSuffix')}
+        <Trans 
+          i18nKey="basics.shellModeFull"
+          components={{
+            highlight: <Text bold color={Colors.AccentPurple} />,
+            exclamation: <Text bold color={Colors.AccentPurple}>!</Text>,
+            command: <Text bold color={Colors.AccentPurple} />,
+            natural: <Text bold color={Colors.AccentPurple} />
+          }}
+          values={{
+            commandExample: "!npm run start",
+            naturalExample: "start server"
+          }}
+        />
       </Text>
 
       <Box height={1} />
@@ -177,10 +173,15 @@ export const Help: React.FC<Help> = ({ commands }) => {
       </Text>
       <Box height={1} />
       <Text color={Colors.Foreground}>
-        {t('fullShortcutsDocsPrefix')}{' '}
-        <Text bold color={Colors.AccentPurple}>
-          {t('shortcutsDocsPath')}
-        </Text>
+        <Trans 
+          i18nKey="shortcutsDocs"
+          components={{
+            docsPath: <Text bold color={Colors.AccentPurple} />
+          }}
+          values={{
+            path: "docs/keyboard-shortcuts.md"
+          }}
+        />
       </Text>
     </Box>
   );

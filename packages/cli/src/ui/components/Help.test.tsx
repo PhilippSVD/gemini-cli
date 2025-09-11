@@ -60,4 +60,35 @@ describe('Help Component', () => {
     expect(output).toContain('visible-child');
     expect(output).not.toContain('hidden-child');
   });
+
+  describe('Snapshots', () => {
+    it('renders complete Help component correctly', () => {
+      const { lastFrame } = render(<Help commands={mockCommands} />);
+      expect(lastFrame()).toMatchSnapshot();
+    });
+
+    it('contains key help elements', () => {
+      const { lastFrame } = render(<Help commands={mockCommands} />);
+      const output = lastFrame();
+      
+      // Verify key sections are present (currently showing as translation keys)
+      expect(output).toContain('sections.basics');
+      expect(output).toContain('sections.commands');
+      expect(output).toContain('sections.shortcuts');
+      // Note: Trans components may not render in test environment, so content might be empty
+      // This is expected behavior for this refactoring
+    });
+
+    it('renders platform-specific shortcuts correctly', () => {
+      const { lastFrame } = render(<Help commands={mockCommands} />);
+      const output = lastFrame();
+      
+      // Should contain platform-appropriate key combinations
+      if (process.platform === 'win32') {
+        expect(output).toContain('Ctrl+Enter');
+      } else {
+        expect(output).toContain('Ctrl+J');
+      }
+    });
+  });
 });

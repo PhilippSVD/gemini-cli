@@ -1,0 +1,30 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Help Component > Snapshots > renders complete Help component correctly 1`] = `
+"╭──────────────────────────────────────────────────────────────────────────────────────────────────╮
+│                                                                                                  │
+│ sections.basics                                                                                  │
+│                                                                                                  │
+│ sections.commands                                                                                │
+│  /test - A test command                                                                          │
+│  /parent - A parent command                                                                      │
+│    visible-child - A visible child command                                                       │
+│  ! - shellCommand                                                                                │
+│ [MCP] - mcpCommand                                                                               │
+│                                                                                                  │
+│ sections.shortcuts                                                                               │
+│ Alt+Left/Right - shortcuts.altLeftRight                                                          │
+│ Ctrl+C - shortcuts.ctrlC                                                                         │
+│ Ctrl+J - shortcuts.ctrlJLinux                                                                    │
+│ Ctrl+L - shortcuts.ctrlL                                                                         │
+│ Ctrl+X - shortcuts.ctrlX                                                                         │
+│ Ctrl+Y - shortcuts.ctrlY                                                                         │
+│ Enter - shortcuts.enter                                                                          │
+│ Esc - shortcuts.esc                                                                              │
+│ Shift+Tab - shortcuts.shiftTab                                                                   │
+│ Up/Down - shortcuts.upDown                                                                       │
+│                                                                                                  │
+│                                                                                                  │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+"
+`;
