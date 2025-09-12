@@ -110,13 +110,13 @@ describe('Help Component', () => {
       expect(output).toContain('Basics:');
       expect(output).toContain('Commands:');
       expect(output).toContain('Keyboard Shortcuts:');
-      
+
       // Verify basic help content is present
       expect(output).toContain('Add context');
       expect(output).toContain('Shell mode');
       expect(output).toContain('@');
       expect(output).toContain('!');
-      
+
       // Verify keyboard shortcuts section
       expect(output).toContain('Alt+Left/Right');
       expect(output).toContain('Ctrl+C');
@@ -134,11 +134,11 @@ describe('Help Component', () => {
       expect(output).toContain('A test command');
       expect(output).toContain('/parent');
       expect(output).toContain('A parent command');
-      
+
       // Should show visible subcommands
       expect(output).toContain('visible-child');
       expect(output).toContain('A visible child command');
-      
+
       // Should show shell command info
       expect(output).toContain('shell command');
       expect(output).toContain('[MCP]');

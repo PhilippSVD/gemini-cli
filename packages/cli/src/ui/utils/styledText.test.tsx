@@ -92,7 +92,7 @@ describe('I18n Styled Text Solution', () => {
         // 'missing' key not provided
       });
     }).toThrowError(
-      /renderStyledText mismatch: Missing style mappings for placeholders: \{missing\}/
+      /renderStyledText mismatch: Missing style mappings for placeholders: \{missing\}/,
     );
   });
 
@@ -104,9 +104,7 @@ describe('I18n Styled Text Solution', () => {
         symbol: <Text bold>@</Text>,
         unused: <Text>Never used</Text>,
       });
-    }).toThrowError(
-      /renderStyledText mismatch: Unused style mappings: unused/
-    );
+    }).toThrowError(/renderStyledText mismatch: Unused style mappings: unused/);
   });
 
   it('should throw error with detailed information when both missing and unused mappings exist', () => {
@@ -120,7 +118,7 @@ describe('I18n Styled Text Solution', () => {
         // 'missing' key not provided
       });
     }).toThrowError(
-      /renderStyledText mismatch: Missing style mappings for placeholders: \{missing\}\. Unused style mappings: unused1, unused2/
+      /renderStyledText mismatch: Missing style mappings for placeholders: \{missing\}\. Unused style mappings: unused1, unused2/,
     );
   });
 
@@ -132,7 +130,7 @@ describe('I18n Styled Text Solution', () => {
         wrongKey: <Text>Wrong</Text>,
       });
     }).toThrowError(
-      /Text: "Hello \{name\}!"\. Expected placeholders: \[name\]\. Provided style mappings: \[wrongKey\]/
+      /Text: "Hello \{name\}!"\. Expected placeholders: \[name\]\. Provided style mappings: \[wrongKey\]/,
     );
   });
 
