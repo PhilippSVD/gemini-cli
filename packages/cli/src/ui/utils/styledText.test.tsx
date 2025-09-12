@@ -45,30 +45,6 @@ describe('I18n Styled Text Solution', () => {
     expect(output).toContain('@src/myFile.ts');
   });
 
-  it('should avoid fragmented translation keys', () => {
-    // This demonstrates the WRONG approach (fragmented)
-    const wrongApproach = {
-      addContext: 'Add context',
-      colon: ':',
-      use: 'Use',
-      symbol: '@',
-      toSpecify: 'to specify files',
-      // ... many tiny fragments
-    };
-
-    // This demonstrates the RIGHT approach (semantic)
-    const rightApproach = {
-      addContextComplete:
-        'Add context: Use {symbol} to specify files for context (e.g., {example})',
-    };
-
-    // Right approach has fewer keys but complete semantic meaning
-    expect(Object.keys(rightApproach).length).toBeLessThan(
-      Object.keys(wrongApproach).length,
-    );
-    expect(rightApproach.addContextComplete).toContain('Add context: Use');
-  });
-
   it('should provide complete context for translators', () => {
     const translatedText =
       'Shell mode: Execute shell commands via {symbol} (e.g., {example}) or use natural language (e.g. {natural})';
