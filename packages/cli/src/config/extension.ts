@@ -82,9 +82,7 @@ export class ExtensionStorage {
   }
 
   static async createTmpDir(): Promise<string> {
-    return await fs.promises.mkdtemp(
-      path.join(os.tmpdir(), 'gemini-extension'),
-    );
+    return fs.promises.mkdtemp(path.join(os.tmpdir(), 'gemini-extension'));
   }
 }
 
@@ -530,7 +528,7 @@ export async function uninstallExtension(
     cwd,
   );
   const storage = new ExtensionStorage(extensionName);
-  return await fs.promises.rm(storage.getExtensionDir(), {
+  return fs.promises.rm(storage.getExtensionDir(), {
     recursive: true,
     force: true,
   });
@@ -579,7 +577,7 @@ export async function updateExtensionByName(
       `Extension "${extensionName}" not found. Run gemini extensions list to see available extensions.`,
     );
   }
-  return await updateExtension(extension, cwd);
+  return updateExtension(extension, cwd);
 }
 
 export async function updateExtension(
@@ -679,7 +677,7 @@ export async function updateAllUpdatableExtensions(
   const extensions = loadExtensions(cwd).filter(
     (extension) => !!extension.installMetadata,
   );
-  return await Promise.all(
+  return Promise.all(
     extensions.map((extension) => updateExtension(extension, cwd)),
   );
 }
