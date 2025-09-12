@@ -34,15 +34,7 @@ describe('I18n Styled Text Solution', () => {
     );
 
     const { lastFrame } = render(component);
-
-    const output = lastFrame();
-
-    // Should contain the complete semantic meaning
-    expect(output).toContain('Add context');
-    expect(output).toContain('Use');
-    expect(output).toContain('specify files');
-    expect(output).toContain('@');
-    expect(output).toContain('@src/myFile.ts');
+    expect(lastFrame()).toMatchSnapshot();
   });
 
   it('should provide complete context for translators', () => {
