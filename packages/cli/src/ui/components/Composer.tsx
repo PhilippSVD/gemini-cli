@@ -163,7 +163,7 @@ export const Composer = () => {
               maxHeight={
                 uiState.constrainHeight ? debugConsoleMaxHeight : undefined
               }
-              width={uiState.inputWidth}
+              width={uiState.debugWidth}
             />
             <ShowMoreLines constrainHeight={uiState.constrainHeight} />
           </Box>
