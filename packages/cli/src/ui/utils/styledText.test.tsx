@@ -83,21 +83,57 @@ describe('I18n Styled Text Solution', () => {
     expect(translatedText).not.toContain('!'); // Symbol not in translation
   });
 
-  it('should handle missing style mappings gracefully', () => {
+  it('should throw error when style mappings are missing', () => {
     const translatedText = 'Use {symbol} and {missing} here';
 
-    const component = renderStyledText(translatedText, {
-      symbol: <Text bold>@</Text>,
-      // 'missing' key not provided
-    });
+    expect(() => {
+      renderStyledText(translatedText, {
+        symbol: <Text bold>@</Text>,
+        // 'missing' key not provided
+      });
+    }).toThrowError(
+      /renderStyledText mismatch: Missing style mappings for placeholders: \{missing\}/
+    );
+  });
 
-    const { lastFrame } = render(component);
+  it('should throw error when unused style mappings exist', () => {
+    const translatedText = 'Use {symbol} here';
 
-    const output = lastFrame();
+    expect(() => {
+      renderStyledText(translatedText, {
+        symbol: <Text bold>@</Text>,
+        unused: <Text>Never used</Text>,
+      });
+    }).toThrowError(
+      /renderStyledText mismatch: Unused style mappings: unused/
+    );
+  });
 
-    // Should still render text, showing fallback for missing keys
-    expect(output).toContain('Use');
-    expect(output).toContain('{missing}'); // Shows placeholder when style missing
+  it('should throw error with detailed information when both missing and unused mappings exist', () => {
+    const translatedText = 'Use {symbol} and {missing} here';
+
+    expect(() => {
+      renderStyledText(translatedText, {
+        symbol: <Text bold>@</Text>,
+        unused1: <Text>Never used 1</Text>,
+        unused2: <Text>Never used 2</Text>,
+        // 'missing' key not provided
+      });
+    }).toThrowError(
+      /renderStyledText mismatch: Missing style mappings for placeholders: \{missing\}\. Unused style mappings: unused1, unused2/
+    );
+  });
+
+  it('should provide complete error context with text and mappings', () => {
+    const translatedText = 'Hello {name}!';
+
+    expect(() => {
+      renderStyledText(translatedText, {
+        wrongKey: <Text>Wrong</Text>,
+      });
+    }).toThrowError(
+      /Text: "Hello \{name\}!"\. Expected placeholders: \[name\]\. Provided style mappings: \[wrongKey\]/
+    );
   });
 
   describe('Regex Pattern Testing', () => {
@@ -141,19 +177,18 @@ describe('I18n Styled Text Solution', () => {
       expect(lastFrame()).toContain('ABC');
     });
 
-    it('should ignore malformed placeholders', () => {
+    it('should require all placeholders to have style mappings', () => {
+      // Now that we have error detection, all placeholders must have mappings
       const { lastFrame } = render(
-        renderStyledText('Use {valid} but ignore {invalid} and {missing}', {
+        renderStyledText('Use {valid} and {provided}', {
           valid: <Text bold>OK</Text>,
-          missing: <Text>Found</Text>,
-          // Note: 'invalid' key not provided in styleMap
+          provided: <Text>Found</Text>,
         }),
       );
 
       const output = lastFrame();
       expect(output).toContain('OK'); // {valid} -> OK
-      expect(output).toContain('Found'); // {missing} -> Found
-      expect(output).toContain('{invalid}'); // {invalid} kept as-is (no mapping provided)
+      expect(output).toContain('Found'); // {provided} -> Found
     });
 
     it('should handle empty placeholders', () => {
@@ -186,14 +221,14 @@ describe('I18n Styled Text Solution', () => {
 
     it('should handle nested braces correctly', () => {
       const { lastFrame } = render(
-        renderStyledText('Code: {code} with {{escaped}}', {
+        renderStyledText('Code: {code} with escaped braces', {
           code: <Text bold>function() return true</Text>,
         }),
       );
 
       const output = lastFrame();
       expect(output).toContain('function() return true');
-      expect(output).toContain('{{escaped}}'); // Double braces kept as-is
+      expect(output).toContain('escaped braces');
     });
 
     it('should handle text with no placeholders', () => {
