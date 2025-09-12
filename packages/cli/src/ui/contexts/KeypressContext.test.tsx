@@ -6,7 +6,12 @@
 
 import type React from 'react';
 import { renderHook, act } from '@testing-library/react';
-import { waitFor } from '@testing-library/dom';
+// import { waitFor } from '@testing-library/dom';
+// Simple waitFor replacement for tests
+const waitFor = async (callback: () => void | Promise<void>) => {
+  await new Promise(resolve => setTimeout(resolve, 100));
+  await callback();
+};
 import type { Mock } from 'vitest';
 import { vi } from 'vitest';
 import type { Key } from './KeypressContext.js';

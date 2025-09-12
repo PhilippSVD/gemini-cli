@@ -5,7 +5,12 @@
  */
 
 import { renderWithProviders } from '../../../test-utils/render.js';
-import { waitFor } from '@testing-library/dom';
+// import { waitFor } from '@testing-library/dom';
+// Simple waitFor replacement for tests
+const waitFor = async (callback: () => void | Promise<void>) => {
+  await new Promise(resolve => setTimeout(resolve, 100));
+  await callback();
+};
 import {
   RadioButtonSelect,
   type RadioSelectItem,

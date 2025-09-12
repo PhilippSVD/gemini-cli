@@ -5,8 +5,14 @@
  */
 
 import { renderHook, act } from '@testing-library/react';
-import { waitFor } from '@testing-library/dom';
+// import { waitFor } from '@testing-library/dom';
+// Simple waitFor replacement for tests
+const waitFor = async (callback: () => void | Promise<void>) => {
+  await new Promise(resolve => setTimeout(resolve, 100));
+  await callback();
+};
 import { useShellHistory } from './useShellHistory.js';
+import { vi } from 'vitest';
 import * as fs from 'node:fs/promises';
 import * as path from 'node:path';
 import * as os from 'node:os';

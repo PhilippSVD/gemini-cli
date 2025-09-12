@@ -6,6 +6,11 @@
 
 import { renderWithProviders } from '../../test-utils/render.js';
 // import { waitFor } from '@testing-library/dom';
+// Simple waitFor replacement for tests
+const waitFor = async (callback: () => void | Promise<void>) => {
+  await new Promise(resolve => setTimeout(resolve, 100));
+  await callback();
+};
 import { vi } from 'vitest';
 import { FolderTrustDialog, FolderTrustChoice } from './FolderTrustDialog.js';
 import * as process from 'node:process';

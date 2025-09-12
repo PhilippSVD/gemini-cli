@@ -22,7 +22,12 @@
  */
 
 import { render } from 'ink-testing-library';
-import { waitFor } from '@testing-library/dom';
+// import { waitFor } from '@testing-library/dom';
+// Simple waitFor replacement for tests
+const waitFor = async (callback: () => void | Promise<void>) => {
+  await new Promise(resolve => setTimeout(resolve, 100));
+  await callback();
+};
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { SettingsDialog } from './SettingsDialog.js';
 import { LoadedSettings } from '../../config/settings.js';
