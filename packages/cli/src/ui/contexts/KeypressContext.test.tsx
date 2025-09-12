@@ -6,13 +6,13 @@
 
 import type React from 'react';
 import { renderHook, act } from '@testing-library/react';
-// import { waitFor } from '@testing-library/dom';
+import type { Mock } from 'vitest';
+
 // Simple waitFor replacement for tests
 const waitFor = async (callback: () => void | Promise<void>) => {
   await new Promise(resolve => setTimeout(resolve, 100));
   await callback();
 };
-import type { Mock } from 'vitest';
 import { vi } from 'vitest';
 import type { Key } from './KeypressContext.js';
 import { KeypressProvider, useKeypressContext } from './KeypressContext.js';

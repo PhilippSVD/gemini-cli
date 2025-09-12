@@ -5,17 +5,17 @@
  */
 
 import { renderWithProviders } from '../../../test-utils/render.js';
-// import { waitFor } from '@testing-library/dom';
-// Simple waitFor replacement for tests
-const waitFor = async (callback: () => void | Promise<void>) => {
-  await new Promise(resolve => setTimeout(resolve, 100));
-  await callback();
-};
 import {
   RadioButtonSelect,
   type RadioSelectItem,
 } from './RadioButtonSelect.js';
 import { describe, it, expect, vi } from 'vitest';
+
+// Simple waitFor replacement for tests
+const waitFor = async (callback: () => void | Promise<void>) => {
+  await new Promise(resolve => setTimeout(resolve, 100));
+  await callback();
+};
 
 const ITEMS: Array<RadioSelectItem<string>> = [
   { label: 'Option 1', value: 'one' },

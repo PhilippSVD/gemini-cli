@@ -6,12 +6,6 @@
 
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { renderHook } from '@testing-library/react';
-// import { waitFor } from '@testing-library/dom';
-// Simple waitFor replacement for tests
-const waitFor = async (callback: () => void | Promise<void>) => {
-  await new Promise(resolve => setTimeout(resolve, 100));
-  await callback();
-};
 import type {
   Config,
   GeminiClient,
@@ -24,6 +18,12 @@ import {
 } from '@google/gemini-cli-core';
 import type { OAuth2Client } from 'google-auth-library';
 import { usePrivacySettings } from './usePrivacySettings.js';
+
+// Simple waitFor replacement for tests
+const waitFor = async (callback: () => void | Promise<void>) => {
+  await new Promise(resolve => setTimeout(resolve, 100));
+  await callback();
+};
 
 // Mock the dependencies
 vi.mock('@google/gemini-cli-core', () => {
