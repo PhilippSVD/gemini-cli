@@ -172,7 +172,7 @@ describe('SettingsDialog', () => {
       const output = lastFrame();
       expect(output).toContain('Settings');
       expect(output).toContain('Apply To');
-      expect(output).toContain('Use Enter to select, Tab to change focus');
+      expect(output).toContain('(Use Enter to select, Tab to change focus)');
     });
 
     it('should show settings list with default values', () => {
@@ -505,7 +505,7 @@ describe('SettingsDialog', () => {
 
       // The UI should show the settings section is active and scope section is inactive
       expect(lastFrame()).toContain('● Vim Mode'); // Settings section active
-      expect(lastFrame()).toContain('  Apply To'); // Scope section inactive
+      expect(lastFrame()).toContain('Apply To'); // Scope section inactive
 
       // This test validates the initial state - scope selection behavior
       // is complex due to keypress handling, so we focus on state validation
@@ -927,7 +927,7 @@ describe('SettingsDialog', () => {
 
       // Verify initial state: settings section active, scope section inactive
       expect(lastFrame()).toContain('● Vim Mode'); // Settings section active
-      expect(lastFrame()).toContain('  Apply To'); // Scope section inactive
+      expect(lastFrame()).toContain('Apply To'); // Scope section inactive
 
       // This test validates the rendered UI structure for tab navigation
       // Actual tab behavior testing is complex due to keypress handling

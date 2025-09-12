@@ -116,6 +116,7 @@ async function relaunchWithAdditionalArgs(additionalArgs: string[]) {
 }
 
 import { runZedIntegration } from './zed-integration/zedIntegration.js';
+import './i18n/index.js';
 
 export function setupUnhandledRejectionHandler() {
   let unhandledRejectionOccurred = false;
@@ -146,6 +147,8 @@ export async function startInteractiveUI(
   workspaceRoot: string = process.cwd(),
   initializationResult: InitializationResult,
 ) {
+  // i18next foundation initialized at module level
+
   const version = await getCliVersion();
   setWindowTitle(basename(workspaceRoot), settings);
 

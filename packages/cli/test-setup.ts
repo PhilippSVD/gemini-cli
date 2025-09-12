@@ -10,3 +10,5 @@ if (process.env.NO_COLOR !== undefined) {
 }
 
 import './src/test-utils/customMatchers.js';
+// Initialize i18n for tests
+import './src/i18n/index.js';
