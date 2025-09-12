@@ -154,7 +154,9 @@ Logging in with Google... Please restart Gemini CLI to continue.
       padding={1}
       width="100%"
     >
-      <Text bold>{t('auth.title')}</Text>
+      <Text bold color={theme.text.primary}>
+        {t('auth.title')}
+      </Text>
       <Box marginTop={1}>
         <Text color={theme.text.primary}>{t('auth.description')}</Text>
       </Box>
